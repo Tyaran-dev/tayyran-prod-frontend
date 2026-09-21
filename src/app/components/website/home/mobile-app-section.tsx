@@ -28,11 +28,11 @@ const MobileAppSection = (props: Props) => {
                         <SubHeading className='!text-grayText'>{t("mobileAppSection.subHeading")}</SubHeading>
                         <Button label={t("mobileAppSection.downloadButton")} style="!bg-orange" />
                         <div className="flex gap-5 p-8 items-center">
-                            <Link href="https://play.google.com/store/apps/details?id=com.tayyran.tayyran_app" className="hover:scale-105 duration-300 transition-all">
+                            <Link target="_blank" href="https://play.google.com/store/apps/details?id=com.tayyran.tayyran_app" className="hover:scale-105 duration-300 transition-all">
                                 <Image src={playstore} alt='' className='min-w-32' />
                             </Link>
 
-                            <Link href="https://apps.apple.com/sa/app/tayyran/id6756125501" className="hover:scale-105 duration-300 transition-all">
+                            <Link target="_blank" href="https://apps.apple.com/sa/app/tayyran/id6756125501" className="hover:scale-105 duration-300 transition-all">
                                 <Image src={appstore} alt='' className='w-32' />
                             </Link>
                         </div>
