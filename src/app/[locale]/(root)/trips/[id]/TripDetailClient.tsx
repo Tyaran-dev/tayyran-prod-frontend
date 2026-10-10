@@ -220,7 +220,7 @@ export default function TripDetailClient({ trip }: TripDetailClientProps) {
       )}
 
       <a href={`https://wa.me/966920032065?text=${encodeURIComponent(
-        `مرحباً، أرغب بالاستفسار عن رحلة: ${trip.title}`
+        `مرحباً، أرغب بالاستفسار عن رحلة: ${trip.title} (كود الرحلة: ${trip.id})`
       )}`}
         target="_blank"
         rel="noopener noreferrer"

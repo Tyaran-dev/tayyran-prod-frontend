@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useAuthContext } from "@/context/AuthContext";
@@ -17,17 +17,22 @@ export default function AdminVerifyPage() {
     const [isSending, setIsSending] = useState(false);
     const [error, setError] = useState("");
     const [cooldown, setCooldown] = useState(0);
+    const hasAutoRequested = useRef(false);
 
+    // Redirect if already verified
     useEffect(() => {
         if (user && user.role === "admin" && adminOtpVerified) {
             router.replace(`/${locale}/admin`);
-            return;
-        }
-
-        if (user && user.role === "admin") {
-            handleCodeRequest();
         }
     }, [user, adminOtpVerified, locale, router]);
+
+    // Auto-request OTP once when user is first available
+    useEffect(() => {
+        if (user && user.role === "admin" && !adminOtpVerified && !hasAutoRequested.current) {
+            hasAutoRequested.current = true;
+            handleCodeRequest();
+        }
+    }, [user]);
 
     useEffect(() => {
         if (cooldown <= 0) return;
@@ -105,11 +110,11 @@ export default function AdminVerifyPage() {
         <div className="flex min-h-[70vh] items-center justify-center bg-gradient-to-br from-slate-50 via-white to-indigo-50 px-4 py-10" dir={isRTL ? "rtl" : "ltr"}>
             <div className="w-full max-w-md rounded-[28px] border border-slate-200 bg-white p-6 shadow-[0_20px_70px_rgba(15,23,42,0.08)]">
                 <div className={`mb-6 flex items-center justify-center gap-3 text-indigo-600 ${isRTL ? "flex-row-reverse" : ""}`}>
-                    <ShieldCheck className="h-8 w-8" />
-                    <h1 className="text-2xl font-bold">{isRTL ? "تحقق الإدارة" : "Admin verification"}</h1>
+                    <ShieldCheck className="h-8 w-8 text-brand-navy" />
+                    <h1 className="text-2xl font-bold text-brand-navy">{isRTL ? "تحقق الإدارة" : "Admin verification"}</h1>
                 </div>
 
-                <p className={`mb-6 text-center text-sm text-slate-600 ${isRTL ? "text-right" : "text-left"}`}>
+                <p className={`mb-6 text-center text-sm text-brand-navy ${isRTL ? "text-right" : "text-left"}`}>
                     {isRTL
                         ? "أدخل رمز التحقق المكوّن من 6 أرقام المرسل إلى بريدك الإلكتروني لاستمرار الوصول إلى لوحة الإدارة."
                         : "Enter the 6-digit code sent to your admin email to continue to the dashboard."}
@@ -119,20 +124,21 @@ export default function AdminVerifyPage() {
                     type="button"
                     onClick={handleCodeRequest}
                     disabled={isSending || cooldown > 0}
-                    className="mb-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:scale-[1.01] hover:shadow-xl disabled:cursor-not-allowed disabled:from-slate-300 disabled:to-slate-300"
+                    className="mb-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-navy px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:scale-[1.01] hover:shadow-xl disabled:cursor-not-allowed disabled:from-slate-300 disabled:to-slate-300"
                 >
                     {isSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                     {cooldown > 0 ? (isRTL ? `إعادة الإرسال (${cooldown}s)` : `Send code again (${cooldown}s)`) : isRTL ? "إرسال الرمز" : "Send code"}
                 </button>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className={`flex justify-center gap-2 ${isRTL ? "flex-row-reverse" : ""}`}>
+                    <div className="flex justify-center gap-2">
                         {otp.map((digit, index) => (
                             <input
                                 key={index}
                                 id={`otp-${index}`}
                                 type="text"
                                 inputMode="numeric"
+                                dir="ltr"
                                 maxLength={1}
                                 value={digit}
                                 onChange={(event) => handleOtpChange(index, event.target.value)}
@@ -152,7 +158,7 @@ export default function AdminVerifyPage() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-greenGradient px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                     >
                         {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
                         {isRTL ? "تأكيد الرمز" : "Verify code"}

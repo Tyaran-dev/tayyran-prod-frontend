@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجوزات تذاكر الطيران</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #0A2540; --sky: #1E90FF; --sky-light: #E8F2FF;
+  --gold: #F5A623; --gold-dark: #D98E0B; --bg: #F8F9FB;
+  --text: #2D3748; --muted: #718096; --border: #E2E8F0;
+  --shadow-md: 0 8px 24px rgba(10,37,64,0.08);
+  --shadow-lg: 0 16px 40px rgba(10,37,64,0.12);
+  --radius: 14px; --radius-lg: 20px;
+}
+body { font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; direction: rtl; }
+h1, h2, h3, h4 { font-family: 'Tajawal', sans-serif; font-weight: 700; line-height: 1.3; color: var(--navy); }
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.hero { position: relative; min-height: 520px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; overflow: hidden; background: linear-gradient(135deg, rgba(10,37,64,0.9) 0%, rgba(30,144,255,0.8) 100%); }
+.hero-content { position: relative; z-index: 2; padding: 80px 24px; max-width: 820px; }
+.hero-badge { display: inline-block; background: rgba(245,166,35,0.15); border: 1px solid rgba(245,166,35,0.5); color: var(--gold); padding: 6px 18px; border-radius: 50px; font-size: 14px; font-weight: 600; margin-bottom: 24px; }
+.hero h1 { font-size: 52px; font-weight: 800; color: #fff; margin-bottom: 20px; }
+.hero p { font-size: 19px; color: rgba(255,255,255,0.88); margin-bottom: 36px; max-width: 640px; margin-left: auto; margin-right: auto; }
+.hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 32px; border-radius: 50px; font-family: 'Tajawal', sans-serif; font-size: 16px; font-weight: 700; cursor: pointer; border: 2px solid transparent; transition: all 0.25s ease; }
+.btn-primary { background: var(--gold); color: var(--navy); box-shadow: 0 8px 20px rgba(245,166,35,0.35); }
+.btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); }
+.btn-outline { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.5); }
+.btn-outline:hover { background: #fff; color: var(--navy); }
+section { padding: 80px 0; }
+.section-head { text-align: center; margin-bottom: 48px; }
+.section-head h2 { font-size: 36px; margin-bottom: 14px; position: relative; display: inline-block; }
+.section-head h2::after { content: ''; position: absolute; bottom: -10px; right: 50%; transform: translateX(50%); width: 60px; height: 4px; background: var(--gold); border-radius: 4px; }
+.section-head p { color: var(--muted); font-size: 17px; max-width: 600px; margin: 20px auto 0; }
+.intro { background: #fff; }
+.intro-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+.intro-text h2 { font-size: 32px; margin-bottom: 20px; }
+.intro-text p { color: var(--muted); margin-bottom: 24px; font-size: 17px; }
+.intro-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.intro-list li { display: flex; align-items: flex-start; gap: 12px; font-weight: 500; }
+.intro-list li .check { flex-shrink: 0; width: 26px; height: 26px; background: var(--sky-light); color: var(--sky); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; margin-top: 3px; }
+.intro-visual { background: linear-gradient(135deg, var(--sky-light), #fff); border-radius: var(--radius-lg); padding: 40px; text-align: center; box-shadow: var(--shadow-md); }
+.intro-visual .emoji { font-size: 110px; line-height: 1; margin-bottom: 16px; }
+.intro-visual h3 { font-size: 22px; margin-bottom: 10px; }
+.intro-visual p { color: var(--muted); font-size: 15px; }
+.services { background: var(--bg); }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.service-card { background: #fff; border-radius: var(--radius); padding: 32px 26px; border: 1px solid var(--border); transition: all 0.3s ease; position: relative; overflow: hidden; }
+.service-card::before { content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 0; background: var(--gold); transition: height 0.3s ease; }
+.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+.service-card:hover::before { height: 100%; }
+.service-icon { width: 60px; height: 60px; background: var(--sky-light); color: var(--sky); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px; }
+.service-card h3 { font-size: 19px; margin-bottom: 10px; }
+.service-card p { color: var(--muted); font-size: 15px; }
+.airlines { background: #fff; }
+.tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+.tab-btn { padding: 12px 24px; border-radius: 50px; border: 1.5px solid var(--border); background: #fff; font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.25s ease; }
+.tab-btn:hover { border-color: var(--sky); color: var(--sky); }
+.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 6px 16px rgba(10,37,64,0.25); }
+.tab-panel { display: none; animation: fadeIn 0.4s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.airlines-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.airline-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 16px; text-align: center; transition: all 0.25s ease; }
+.airline-card:hover { background: #fff; border-color: var(--sky); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.airline-logo { width: 54px; height: 54px; margin: 0 auto 12px; background: linear-gradient(135deg, var(--navy), var(--sky)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Tajawal', sans-serif; font-weight: 800; font-size: 18px; }
+.airline-card h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.airline-card span { font-size: 12px; color: var(--muted); display: block; }
+.policies { background: var(--bg); }
+.policy-box { background: #FFF8E6; border-right: 5px solid var(--gold); border-radius: var(--radius); padding: 32px 36px; display: flex; gap: 20px; align-items: flex-start; }
+.policy-box .icon { font-size: 32px; flex-shrink: 0; }
+.policy-box h3 { font-size: 20px; margin-bottom: 12px; }
+.policy-box p { color: #5a5a5a; font-size: 16px; margin-bottom: 10px; }
+.cta { background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%); color: #fff; text-align: center; }
+.cta h2 { color: #fff; font-size: 36px; margin-bottom: 16px; }
+.cta p { color: rgba(255,255,255,0.85); font-size: 18px; margin-bottom: 32px; }
+.cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.disclaimer { background: #fff; padding: 32px 0; border-top: 1px solid var(--border); }
+.disclaimer p { font-size: 14px; color: var(--muted); text-align: center; max-width: 900px; margin: 0 auto; line-height: 1.8; }
+@media (max-width: 992px) { .intro-grid { grid-template-columns: 1fr; gap: 40px; } .services-grid { grid-template-columns: repeat(2, 1fr); } .airlines-grid { grid-template-columns: repeat(3, 1fr); } .hero h1 { font-size: 40px; } }
+@media (max-width: 640px) { section { padding: 56px 0; } .hero h1 { font-size: 30px; } .hero p { font-size: 16px; } .section-head h2 { font-size: 26px; } .services-grid { grid-template-columns: 1fr; } .airlines-grid { grid-template-columns: repeat(2, 1fr); } .tab-btn { padding: 9px 16px; font-size: 13px; } .policy-box { flex-direction: column; padding: 24px; } .cta h2 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">✈ خدمات حجز موثوقة</span>
+    <h1>حجوزات تذاكر الطيران</h1>
+    <p>نوفر خدمات حجز وإصدار تذاكر السفر الجوي للرحلات الدولية والداخلية من خلال أنظمة ومنصات الحجز المتاحة لدينا، وفقًا للأنظمة والسياسات المعمول بها.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">📞 تواصل معنا</a>
+      <a href="#airlines" class="btn btn-outline">🌍 استعرض الشركات</a>
+    </div>
+  </div>
+</section>
+<section class="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <h2>نساعدك في العثور على الرحلة المناسبة</h2>
+        <p>نبحث معك عن أفضل خيارات السفر حسب وجهتك وتاريخ رحلتك وشركة الطيران ودرجة السفر — مع توضيح كامل للتفاصيل قبل إتمام الحجز.</p>
+        <ul class="intro-list">
+          <li><span class="check">✓</span> البحث عن الرحلات المناسبة حسب وجهة السفر</li>
+          <li><span class="check">✓</span> اختيار تاريخ الرحلة وشركة الطيران ودرجة السفر</li>
+          <li><span class="check">✓</span> توضيح تفاصيل الحجز والسعر والسياسات المطبقة</li>
+          <li><span class="check">✓</span> إصدار التذاكر بعد تأكيد الحجز والدفع</li>
+        </ul>
+      </div>
+      <div class="intro-visual">
+        <div class="emoji">🎫</div>
+        <h3>حجز سهل وآمن</h3>
+        <p>نظام حجز موثوق عبر منصات معتمدة</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>خدمات حجز الطيران</h2>
+      <p>مجموعة متكاملة من خدمات الحجز والإصدار تناسب جميع احتياجاتك</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🌍</div><h3>حجز تذاكر الطيران الدولية</h3><p>حجوزات على جميع الوجهات الدولية عبر شركات طيران عالمية.</p></div>
+      <div class="service-card"><div class="service-icon">🏙️</div><h3>حجز تذاكر الطيران الداخلية</h3><p>رحلات داخلية مريحة وسريعة إلى مختلف المدن.</p></div>
+      <div class="service-card"><div class="service-icon">🔎</div><h3>البحث ومقارنة الرحلات</h3><p>نعرض لك أفضل الخيارات المتاحة ونقارن بينها.</p></div>
+      <div class="service-card"><div class="service-icon">💺</div><h3>اختيار درجة السفر</h3><p>الاقتصادية، الأعمال، الأولى — حسب المتاح.</p></div>
+      <div class="service-card"><div class="service-icon">🎫</div><h3>إصدار تذاكر السفر</h3><p>إصدار فوري بعد تأكيد الحجز والدفع.</p></div>
+      <div class="service-card"><div class="service-icon">🔄</div><h3>التعديل والإلغاء والاسترداد</h3><p>وفقًا لشروط شركة الطيران والتذكرة المصدرة.</p></div>
+    </div>
+  </div>
+</section>
+<section class="airlines" id="airlines">
+  <div class="container">
+    <div class="section-head">
+      <h2>شركات الطيران</h2>
+      <p>نوفر إمكانية البحث والحجز على الرحلات المتاحة عبر أنظمة الحجز المستخدمة لدينا</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="gulf">السعودية والخليجية</button>
+      <button class="tab-btn" data-tab="arab">المصرية والعربية</button>
+      <button class="tab-btn" data-tab="europe">الأوروبية</button>
+      <button class="tab-btn" data-tab="asia">الآسيوية</button>
+      <button class="tab-btn" data-tab="world">العالمية</button>
+    </div>
+    <div class="tab-panel active" id="gulf"><div class="airlines-grid">
+      <div class="airline-card"><div class="airline-logo">SV</div><h4>الخطوط السعودية</h4><span>SAUDIA</span></div>
+      <div class="airline-card"><div class="airline-logo">XY</div><h4>طيران ناس</h4><span>flynas</span></div>
+      <div class="airline-card"><div class="airline-logo">F3</div><h4>طيران أديل</h4><span>flyadeal</span></div>
+      <div class="airline-card"><div class="airline-logo">RX</div><h4>طيران الرياض</h4><span>Riyadh Air</span></div>
+      <div class="airline-card"><div class="airline-logo">EK</div><h4>طيران الإمارات</h4><span>Emirates</span></div>
+      <div class="airline-card"><div class="airline-logo">EY</div><h4>الاتحاد للطيران</h4><span>Etihad Airways</span></div>
+      <div class="airline-card"><div class="airline-logo">FZ</div><h4>فلاي دبي</h4><span>flydubai</span></div>
+      <div class="airline-card"><div class="airline-logo">G9</div><h4>العربية للطيران</h4><span>Air Arabia</span></div>
+      <div class="airline-card"><div class="airline-logo">QR</div><h4>الخطوط القطرية</h4><span>Qatar Airways</span></div>
+      <div class="airline-card"><div class="airline-logo">KU</div><h4>الخطوط الكويتية</h4><span>Kuwait Airways</span></div>
+      <div class="airline-card"><div class="airline-logo">GF</div><h4>طيران الخليج</h4><span>Gulf Air</span></div>
+      <div class="airline-card"><div class="airline-logo">WY</div><h4>الطيران العُماني</h4><span>Oman Air</span></div>
+      <div class="airline-card"><div class="airline-logo">RJ</div><h4>الملكية الأردنية</h4><span>Royal Jordanian</span></div>
+    </div></div>
+    <div class="tab-panel" id="arab"><div class="airlines-grid">
+      <div class="airline-card"><div class="airline-logo">MS</div><h4>مصر للطيران</h4><span>EgyptAir</span></div>
+      <div class="airline-card"><div class="airline-logo">SM</div><h4>إير كايرو</h4><span>Air Cairo</span></div>
+      <div class="airline-card"><div class="airline-logo">NP</div><h4>النيل للطيران</h4><span>Nile Air</span></div>
+      <div class="airline-card"><div class="airline-logo">E5</div><h4>العربية مصر</h4><span>Air Arabia Egypt</span></div>
+      <div class="airline-card"><div class="airline-logo">LN</div><h4>الخطوط الليبية</h4><span>Libyan Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">TU</div><h4>الخطوط التونسية</h4><span>Tunisair</span></div>
+      <div class="airline-card"><div class="airline-logo">AT</div><h4>الملكية المغربية</h4><span>Royal Air Maroc</span></div>
+      <div class="airline-card"><div class="airline-logo">AH</div><h4>الخطوط الجزائرية</h4><span>Air Algérie</span></div>
+      <div class="airline-card"><div class="airline-logo">IY</div><h4>الخطوط اليمنية</h4><span>Yemenia</span></div>
+      <div class="airline-card"><div class="airline-logo">IA</div><h4>الخطوط العراقية</h4><span>Iraqi Airways</span></div>
+    </div></div>
+    <div class="tab-panel" id="europe"><div class="airlines-grid">
+      <div class="airline-card"><div class="airline-logo">BA</div><h4>الخطوط البريطانية</h4><span>British Airways</span></div>
+      <div class="airline-card"><div class="airline-logo">LH</div><h4>لوفتهانزا</h4><span>Lufthansa</span></div>
+      <div class="airline-card"><div class="airline-logo">AF</div><h4>الخطوط الفرنسية</h4><span>Air France</span></div>
+      <div class="airline-card"><div class="airline-logo">KL</div><h4>كي إل إم</h4><span>KLM</span></div>
+      <div class="airline-card"><div class="airline-logo">AZ</div><h4>الخطوط الإيطالية</h4><span>ITA Airways</span></div>
+      <div class="airline-card"><div class="airline-logo">OS</div><h4>الخطوط النمساوية</h4><span>Austrian Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">LX</div><h4>الخطوط السويسرية</h4><span>SWISS</span></div>
+      <div class="airline-card"><div class="airline-logo">TK</div><h4>الخطوط التركية</h4><span>Turkish Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">PC</div><h4>بيغاسوس</h4><span>Pegasus Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">A3</div><h4>إيجه</h4><span>Aegean Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">LO</div><h4>الخطوط البولندية</h4><span>LOT Polish</span></div>
+      <div class="airline-card"><div class="airline-logo">IB</div><h4>الخطوط الإيبيرية</h4><span>Iberia</span></div>
+      <div class="airline-card"><div class="airline-logo">VY</div><h4>فولينج</h4><span>Vueling</span></div>
+      <div class="airline-card"><div class="airline-logo">FR</div><h4>رايان إير</h4><span>Ryanair</span></div>
+      <div class="airline-card"><div class="airline-logo">W6</div><h4>وِز إير</h4><span>Wizz Air</span></div>
+      <div class="airline-card"><div class="airline-logo">EW</div><h4>يورو وينجز</h4><span>Eurowings</span></div>
+      <div class="airline-card"><div class="airline-logo">AY</div><h4>فين إير</h4><span>Finnair</span></div>
+      <div class="airline-card"><div class="airline-logo">SK</div><h4>ساس</h4><span>SAS</span></div>
+    </div></div>
+    <div class="tab-panel" id="asia"><div class="airlines-grid">
+      <div class="airline-card"><div class="airline-logo">SQ</div><h4>الخطوط السنغافورية</h4><span>Singapore Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">MH</div><h4>الخطوط الماليزية</h4><span>Malaysia Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">TG</div><h4>الخطوط التايلاندية</h4><span>Thai Airways</span></div>
+      <div class="airline-card"><div class="airline-logo">VN</div><h4>الخطوط الفيتنامية</h4><span>Vietnam Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">GA</div><h4>غارودا إندونيسيا</h4><span>Garuda Indonesia</span></div>
+      <div class="airline-card"><div class="airline-logo">AK</div><h4>إير آسيا</h4><span>AirAsia</span></div>
+      <div class="airline-card"><div class="airline-logo">JL</div><h4>الخطوط اليابانية</h4><span>Japan Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">NH</div><h4>إيه إن إيه</h4><span>ANA</span></div>
+      <div class="airline-card"><div class="airline-logo">KE</div><h4>كوريان إير</h4><span>Korean Air</span></div>
+      <div class="airline-card"><div class="airline-logo">OZ</div><h4>آسيانا</h4><span>Asiana Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">CX</div><h4>كاثاي باسيفيك</h4><span>Cathay Pacific</span></div>
+      <div class="airline-card"><div class="airline-logo">CI</div><h4>تشاينا إيرلاينز</h4><span>China Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">BR</div><h4>إيفا إير</h4><span>EVA Air</span></div>
+      <div class="airline-card"><div class="airline-logo">PR</div><h4>الفلبينية</h4><span>Philippine Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">UL</div><h4>سريلانكا</h4><span>SriLankan Airlines</span></div>
+    </div></div>
+    <div class="tab-panel" id="world"><div class="airlines-grid">
+      <div class="airline-card"><div class="airline-logo">AA</div><h4>الخطوط الأمريكية</h4><span>American Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">DL</div><h4>دلتا</h4><span>Delta Air Lines</span></div>
+      <div class="airline-card"><div class="airline-logo">UA</div><h4>يونايتد</h4><span>United Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">AC</div><h4>إير كندا</h4><span>Air Canada</span></div>
+      <div class="airline-card"><div class="airline-logo">QF</div><h4>كانتاس</h4><span>Qantas</span></div>
+      <div class="airline-card"><div class="airline-logo">SA</div><h4>الجنوب أفريقية</h4><span>South African Airways</span></div>
+      <div class="airline-card"><div class="airline-logo">ET</div><h4>الإثيوبية</h4><span>Ethiopian Airlines</span></div>
+      <div class="airline-card"><div class="airline-logo">KQ</div><h4>الكينية</h4><span>Kenya Airways</span></div>
+    </div></div>
+  </div>
+</section>
+<section class="policies">
+  <div class="container">
+    <div class="section-head"><h2>الأسعار وسياسات الحجز</h2></div>
+    <div class="policy-box">
+      <div class="icon">⚠️</div>
+      <div>
+        <h3>معلومات مهمة قبل الحجز</h3>
+        <p>يتم توضيح السعر الإجمالي والتفاصيل المتعلقة بالحجز والرسوم والضرائب — إن وجدت — قبل إتمام عملية الحجز.</p>
+        <p>تخضع جميع الحجوزات لشروط وأحكام شركة الطيران ونوع التذكرة، بما في ذلك سياسات التعديل والإلغاء والاسترداد والأمتعة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cta" id="contact">
+  <div class="container">
+    <h2>هل أنت مستعد لحجز رحلتك؟</h2>
+    <p>للاستفسار عن الرحلات المتاحة والأسعار الحالية، تواصل معنا وسيقوم فريق الحجوزات بتزويدك بالخيارات المناسبة.</p>
+    <div class="cta-buttons">
+      <a href="tel:+966000000000" class="btn btn-primary">📞 اتصل بنا</a>
+      <a href="https://wa.me/966000000000" class="btn btn-outline">💬 واتساب</a>
+    </div>
+  </div>
+</section>
+<div class="disclaimer">
+  <div class="container">
+    <p><strong>تنويه:</strong> إدراج اسم شركة طيران في هذه الصفحة لا يعني وجود شراكة أو وكالة مباشرة معها. توفر الرحلات وإمكانية إصدار التذاكر يخضعان لأنظمة ومنصات الحجز المتاحة لدينا، بالإضافة إلى الوجهة وتاريخ السفر وتوفر المقاعد وسياسات شركة الطيران.</p>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const buttons = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+});
+</script>
+</body>
+</html>

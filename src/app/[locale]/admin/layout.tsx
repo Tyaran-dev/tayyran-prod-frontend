@@ -84,15 +84,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     return (
         <div className="min-h-screen bg-slate-100 text-slate-900" dir={isRTL ? "rtl" : "ltr"}>
-            <aside className="border-b border-slate-200 bg-white shadow-sm">
-                <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4">
-                    <div className={`flex items-center gap-3 ${isRTL ? "flex-row-reverse" : ""}`}>
-                        <ShieldCheck className="h-6 w-6 text-indigo-600" />
-                        <div className={isRTL ? "text-right" : "text-left"}>
-                            <p className="text-sm font-semibold text-slate-900">{isRTL ? "لوحة الإدارة" : "Admin Dashboard"}</p>
-                            <p className="text-xs text-slate-500">{user.email}</p>
-                        </div>
-                    </div>
+            <aside className="border-b border-slate-200 bg-white shadow-sm ">
+                <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4 px-4 py-4 ">
+     
 
                     <nav className={`order-3 flex w-full flex-wrap items-center gap-2 border-t border-slate-100 pt-3 md:order-none md:w-auto md:border-0 md:pt-0 ${isRTL ? "flex-row-reverse" : ""}`}>
                         {navigation.map(({ href, label, icon: Icon }) => {
@@ -101,7 +95,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                                 <Link
                                     key={href}
                                     href={href}
-                                    className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition ${active ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-slate-100"}`}
+                                    className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${active ? "bg-greenGradient text-white" : "text-slate-600 hover:bg-slate-100"}`}
                                 >
                                     <Icon className="h-4 w-4" />
                                     {label}
@@ -110,14 +104,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                         })}
                     </nav>
 
-                    <button
-                        type="button"
-                        onClick={() => logout()}
-                        className={`inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 ${isRTL ? "flex-row-reverse" : ""}`}
-                    >
-                        <LogOut className="h-4 w-4" />
-                        {isRTL ? "تسجيل الخروج" : "Logout"}
-                    </button>
+       
                 </div>
             </aside>
 
