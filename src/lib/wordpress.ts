@@ -22,7 +22,7 @@ export async function getPosts(
   page: number = 1,
   perPage: number = 9
 ): Promise<WPPaginatedResponse<WPPost>> {
-  const url = `${WP_API_BASE}/posts?_embed&page=${page}&per_page=${perPage}`;
+  const url = `${WP_API_BASE}/posts?_embed&orderby=date&order=desc&page=${page}&per_page=${perPage}`;
 
   try {
     const res = await fetch(url, fetchOptions);
@@ -135,7 +135,7 @@ export async function getPostsByCategory(
   page: number = 1,
   perPage: number = 9
 ): Promise<WPPaginatedResponse<WPPost>> {
-  const url = `${WP_API_BASE}/posts?_embed&categories=${categoryId}`;
+  const url = `${WP_API_BASE}/posts?_embed&categories=${categoryId}&page=${page}&per_page=${perPage}&orderby=date&order=desc`;
 
   try {
     const res = await fetch(url, fetchOptions);
@@ -167,7 +167,7 @@ export async function getPostsByCategoryIds(
   perPage: number = 6
 ): Promise<WPPaginatedResponse<WPPost>> {
   const categoriesParam = categoryIds.join(',');
-  const url = `${WP_API_BASE}/posts?_embed&categories=${categoriesParam}&page=${page}&per_page=${perPage}`;
+  const url = `${WP_API_BASE}/posts?_embed&categories=${categoriesParam}&page=${page}&per_page=${perPage}&orderby=date&order=desc`;
 
   try {
     const res = await fetch(url, fetchOptions);
@@ -205,7 +205,7 @@ export async function getAllPostsByCategoryIds(
   let totalPages = 1;
 
   while (page <= totalPages) {
-    const url = `${WP_API_BASE}/posts?_embed&categories=${categoriesParam}&page=${page}&per_page=${perPage}`;
+    const url = `${WP_API_BASE}/posts?_embed&categories=${categoriesParam}&page=${page}&per_page=${perPage}&orderby=date&order=desc`;
     try {
       const res = await fetch(url, fetchOptions);
       if (!res.ok) {
@@ -260,7 +260,7 @@ export async function searchPosts(
   page: number = 1,
   perPage: number = 9
 ): Promise<WPPaginatedResponse<WPPost>> {
-  const url = `${WP_API_BASE}/posts?_embed&search=${encodeURIComponent(query)}&page=${page}&per_page=${perPage}`;
+  const url = `${WP_API_BASE}/posts?_embed&search=${encodeURIComponent(query)}&page=${page}&per_page=${perPage}&orderby=date&order=desc`;
 
   try {
     const res = await fetch(url, fetchOptions);
@@ -324,7 +324,7 @@ export async function getLatestPosts(
   excludeId?: number
 ): Promise<WPPost[]> {
   const excludeParam = excludeId ? `&exclude=${excludeId}` : '';
-  const url = `${WP_API_BASE}/posts?_embed&per_page=${limit}${excludeParam}`;
+  const url = `${WP_API_BASE}/posts?_embed&per_page=${limit}${excludeParam}&orderby=date&order=desc`;
 
   try {
     const res = await fetch(url, fetchOptions);

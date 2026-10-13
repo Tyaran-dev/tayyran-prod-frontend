@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
   FaPlane,
   FaEnvelope,
@@ -34,6 +34,7 @@ type LoginFormData = z.infer<ReturnType<typeof createLoginSchema>>;
 
 export default function LoginPage() {
   const router = useRouter();
+  const locale = useLocale();
   const t = useTranslations('Login');
   const { setUser } = useAuthContext();
 
@@ -139,7 +140,8 @@ export default function LoginPage() {
 
           // Normal redirect
           setTimeout(() => {
-            router.push('/');
+            const destination = userData?.role === 'admin' ? `/${locale}/admin/verify` : `/${locale}`;
+            router.push(destination);
           }, 1000);
 
           return t('form.loginSuccess') || 'Login successful!';

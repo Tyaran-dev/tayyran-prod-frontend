@@ -5,6 +5,9 @@ import BlogHero from '@/app/components/blog/BlogHero';
 import RecentPosts from '@/app/components/blog/RecentPosts';
 import CategoryPostsSection from '@/app/components/blog/CategoryPostsSection';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: 'مجلة طيران | وجهات سياحية ونصائح سفر',
   description: 'اكتشف أجمل الوجهات السياحية، وأهم نصائح السفر، وآخر أخبار الطيران مع مجلة طيران الشاملة.',

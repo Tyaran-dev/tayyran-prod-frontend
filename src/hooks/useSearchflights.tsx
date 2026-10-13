@@ -5,6 +5,7 @@ import axios from "axios";
 import { useLocale } from "next-intl";
 import { getPersistedFlightData } from "@/utils/flightStorage";
 import { FlightFormData } from "@/redux/flights/flightSlice";
+import { pushDataLayer } from "@/lib/analytics";
 
 interface FlightSegment {
   id: string;
@@ -191,6 +192,30 @@ const useSearchflights = () => {
           setFlights(mapped);
           setCarriers(response?.data?.filters?.carriers || []);
           console.log("Flights response length:", mapped);
+          if (mapped.length > 0) {
+            pushDataLayer({
+              event: "flight_search",
+              flight: {
+                origin: pOrigin,
+                destination: pDestination,
+                departure_date: convertToISO8601(pDeparture),
+                return_date: pReturn ? convertToISO8601(pReturn) : null,
+                trip_type: pType,
+                cabin_class: pClass || "ECONOMY",
+                adults: pTrav?.adults ?? 1,
+                children: pTrav?.children ?? 0,
+                infants: pTrav?.infants ?? 0,
+                passengers_total:
+                  (pTrav?.adults ?? 1) +
+                  (pTrav?.children ?? 0) +
+                  (pTrav?.infants ?? 0),
+              },
+              search: {
+                results_count: mapped.length,
+                currency: "SAR",
+              },
+            });
+          }
         }
       } catch (err: any) {
         if (!axios.isCancel(err)) {

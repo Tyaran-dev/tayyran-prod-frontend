@@ -1,14 +1,13 @@
 import { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import type { WPCategory } from '@/types/wordpress';
-import { getAllPostsByCategoryIds, getCategoryBySlug, getCategories, getPostBySlug } from '@/lib/wordpress';
+import { getCategoryBySlug, getCategories, getPostBySlug, getPostsByCategoryIds } from '@/lib/wordpress';
 import { getPostCategories } from '@/lib/utils';
 import BlogHero from '@/app/components/blog/BlogHero';
-import CategoryTabs from '@/app/components/blog/CategoryTabs';
-import PostGrid from '@/app/components/blog/PostGrid';
-import Pagination from '@/app/components/blog/Pagination';
-import Newsletter from '@/app/components/blog/Newsletter';
 import RecentPosts from '@/app/components/blog/RecentPosts';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export async function generateMetadata(props: {
   params: Promise<{ category: string }>;
@@ -83,7 +82,8 @@ export default async function CategoryPage(props: {
     ? collectCategoryAndDescendants(currentCategoryNode)
     : [category.id];
 
-  const posts = await getAllPostsByCategoryIds(categoryIds);
+  const postsResponse = await getPostsByCategoryIds(categoryIds, currentPage, 9);
+  const posts = postsResponse.data;
 
   return (
     <main className="bg-blog-bg min-h-screen pb-20">
@@ -92,7 +92,7 @@ export default async function CategoryPage(props: {
         posts={posts}
         categories={allCategories}
         currentPage={currentPage}
-        totalPages={1}
+        totalPages={postsResponse.totalPages}
         featured={false}
         baseUrl={`/blog/${decodedSlug}`}
       />

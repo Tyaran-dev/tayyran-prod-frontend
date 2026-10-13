@@ -1,6 +1,6 @@
 "use client";
 import Section from "@/app/components/shared/section";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import FlightCard from "@/app/components/website/book-now/DepartureCard";
 import RulesComponent from "@/app/components/website/book-now/RulesComponent";
 import { useSelector } from "react-redux";
@@ -12,6 +12,7 @@ import { LoadingSpinner } from "@/app/components/shared/Feedback/loading-spinner
 import Image from "next/image";
 import Link from "next/link";
 import { useAuthContext } from "@/context/AuthContext";
+import { pushEcommerceEvent } from "@/lib/analytics";
 
 
 export interface TravelerFormData {
@@ -45,6 +46,7 @@ const Page = () => {
   const locale = useLocale();
   const [currentStep, setCurrentStep] = useState(2);
   const [loading, setLoading] = useState(false);
+  const checkoutTracked = useRef(false);
 
   const flightDataSlice = useSelector(
     (state: any) => state.flightData.slectedFlight
@@ -66,6 +68,46 @@ const Page = () => {
   const commission = Number((grandTotal * presentageCommission) / 100 || 0);
   const vat = Number((commission * presentageVat) / 100);
   const finalPrice = Number(grandTotal + commission + vat);
+
+  useEffect(() => {
+    if (checkoutTracked.current || !flightDataSlice?.[0]) return;
+
+    const offer = flightDataSlice[0];
+    const segment = offer?.itineraries?.[0]?.segments?.[0];
+    const origin = segment?.departure?.iataCode;
+    const destination = segment?.arrival?.iataCode;
+    const departureDate = segment?.departure?.at?.split("T")[0];
+
+    pushEcommerceEvent(
+      "begin_checkout",
+      {
+        currency: "SAR",
+        value: finalPrice,
+        coupon: null,
+        items: [
+          {
+            item_id: offer?.id || "flight",
+            item_name:
+              origin && destination ? `${origin}-${destination} Flight` : "Flight booking",
+            item_category: "flight",
+            item_brand: segment?.carrierCode,
+            price: finalPrice,
+            quantity: 1,
+          },
+        ],
+      },
+      {
+        booking: {
+          booking_type: "flight",
+          passengers_count: offer?.travelerPricings?.length || 0,
+          origin,
+          destination,
+          departure_date: departureDate,
+        },
+      }
+    );
+    checkoutTracked.current = true;
+  }, [flightDataSlice, finalPrice]);
 
 
 

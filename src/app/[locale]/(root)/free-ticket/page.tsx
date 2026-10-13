@@ -71,7 +71,7 @@ export default function FreeTicketPage() {
                         </p>
                         <div className="flex flex-wrap items-center gap-4">
                             <Link
-                                href="/packages"
+                                href={`/${locale}/packages`}
                                 className="inline-flex items-center gap-2 bg-brand-amber text-brand-navy font-bold px-7 py-3.5 rounded-xl hover:bg-yellow-400 transition-colors shadow-lg active:scale-[0.97]"
                             >
                                 <Ticket className="w-5 h-5" />

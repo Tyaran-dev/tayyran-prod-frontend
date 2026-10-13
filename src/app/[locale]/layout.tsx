@@ -10,6 +10,7 @@ import { Montserrat } from "next/font/google";
 import AnimationProvider from "../components/provider/animation-provider";
 import StoreProvider from '../components/provider/store-provider'
 import Script from "next/script";
+import GtmRouteTracker from "../components/analytics/GtmRouteTracker";
 import { Suspense } from "react";
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
@@ -130,6 +131,7 @@ export default function RootLayout({
           </noscript>
         )}
         <Suspense>
+          <GtmRouteTracker />
           <AuthProvider>
             <StoreProvider>
               <AnimationProvider>
