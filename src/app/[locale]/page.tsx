@@ -51,7 +51,7 @@ export default function Home() {
       <TrendyDestantions />
       {/* <Milecoin /> */}
       <TripsSection t={t} />
-      <TopHotels t={t} />
+      {/* <TopHotels t={t} /> */}
       <RecomndedOffers />
       <BestOffer t={t} />
       {/* {locale === "ar" && ( */}
