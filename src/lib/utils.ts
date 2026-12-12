@@ -111,9 +111,13 @@ export function getAuthor(post: {
     }>;
   };
 }): { name: string; avatar: string; bio: string } {
-  const author = post._embedded?.author?.[0];
+  const author = post._embedded?.author?.[0],
+    name = author?.name.split(' ')[0] || 'Tayyran';
+
+
+  console.log(name, "author data 55555555555555")
   return {
-    name: 'Tayyran',
+    name,
     avatar: author?.avatar_urls?.['96'] || author?.avatar_urls?.['48'] || '',
     bio: author?.description || '',
   };

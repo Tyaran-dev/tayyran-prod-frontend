@@ -1,41 +1,13 @@
-﻿import TripDetailClient from './TripDetailClient';
+import TripDetailClient from './TripDetailClient';
+import { getPackageById } from '@/lib/packages';
 
-type Trip = {
-  id: number;
-  title: string;
-  acf: {
-    destination: Array<{ name: string }>;
-    price: string;
-    'old-price': string;
-    duration: string;
-    advantages: Array<{ text: string }>;
-    disadvantages: Array<{ text: string }>;
-    days: Array<{ day: { title: string; desc: string } }>;
-    rate: string;
-    gallery: string[];
-    featured: string[];
-    'trip-type': string;
-    'suggested-hotels': Array<{ text: string }>;
-    faq_code: string;
-    trip_code: string;
-  };
-};
-
-async function getTrip(id: string): Promise<Trip | null> {
-  const response = await fetch('https://qessatravel.com/wp-json/qessa/v1/trips', {
-    cache: 'no-store',
-  });
-
-  if (!response.ok) {
-    return null;
-  }
-
-  const data: Trip[] = await response.json();
-  return data.find((trip) => String(trip.id) === id) ?? null;
-}
-
-export default async function TripDetailPage({ params }: { params: { locale: string; id: string } }) {
-  const trip = await getTrip(params.id);
+export default async function TripDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}) {
+  const { id } = await params;
+  const trip = await getPackageById(id);
 
   if (!trip) {
     return (

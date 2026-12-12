@@ -18,46 +18,11 @@ import {
   Images,
 } from 'lucide-react';
 import { decodeHtml } from '@/lib/decodeHtml';
+import type { PackageTrip } from '@/types/packages';
 
-
-
-type Trip = {
-  id: number;
-  title: string;
-  description: string;
-  excerpt: string;
-  acf: {
-    destination: Array<{ name: string }>;
-    price: string;
-    'old-price': string;
-    duration: string;
-    advantages: Array<{ text: string }>;
-    disadvantages: Array<{ text: string }>;
-    days: Array<{ day: { title: string; desc: string } }>;
-    rate: string;
-    gallery: string[];
-    featured: string[];
-    'trip-type': string;
-    'suggested-hotel': Array<{ text: string }>;
-    faq_code: string;
-    trip_code: string;
-  };
-  countries?: Array<{
-    term_id: number;
-    name: string;
-    slug: string;
-    term_group: number;
-    term_taxonomy_id: number;
-    taxonomy: string;
-    description: string;
-    parent: number;
-    count: number;
-    filter: string;
-  }>;
-};
 
 interface TripDetailClientProps {
-  trip: Trip;
+  trip: PackageTrip;
 }
 
 function WhatsAppIcon({ className }: { className?: string }) {

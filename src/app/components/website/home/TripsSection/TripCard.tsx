@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import { Star, Clock3, Plane } from 'lucide-react';
+import { Star, Clock3, MapPin, Plane } from 'lucide-react';
 import { decodeHtml } from '@/lib/decodeHtml';
 
 interface TripCardProps {
@@ -16,6 +16,7 @@ interface TripCardProps {
   gallery: string[];
   featured: string[];
   t: (key: string) => string;
+  className?: string;
 }
 
 export default function TripCard({
@@ -28,6 +29,7 @@ export default function TripCard({
   gallery,
   featured,
   t,
+  className,
 }: TripCardProps) {
   const image =
     gallery?.[0] || '/assets/default-trip.jpg';
@@ -38,8 +40,8 @@ export default function TripCard({
 
   return (
     <Link
-      href={`/ar/trips/${id}`}
-      className="relative w-[260px] md:w-[280px] h-[380px] rounded-3xl overflow-hidden flex-shrink-0 cursor-pointer group shadow-md hover:shadow-xl transition-all duration-300"
+      href={`/${locale}/trips/${id}`}
+      className={`relative ${className || 'w-[260px] md:w-[280px]'} h-[380px] rounded-3xl overflow-hidden flex-shrink-0 cursor-pointer group shadow-md hover:shadow-xl transition-all duration-300`}
     >
       <Image
         src={image}
@@ -68,6 +70,13 @@ export default function TripCard({
         <h3 className="font-bold text-lg line-clamp-2 mb-3">
           {decodeHtml(title)}
         </h3>
+
+        {destination && (
+          <div className="mb-3 flex items-center gap-2 text-sm text-white/80">
+            <MapPin className="h-4 w-4" />
+            <span className="line-clamp-1">{destination}</span>
+          </div>
+        )}
 
         <div className="flex items-center gap-2 mb-4 text-sm text-white/80">
           <Clock3 className="w-4 h-4" />

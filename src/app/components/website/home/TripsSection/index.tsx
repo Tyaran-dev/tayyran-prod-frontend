@@ -1,33 +1,17 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import axios from 'axios';
 
 import Section from '@/app/components/shared/section';
 import ParaHeading from '@/app/components/shared/para-heading';
 import TripCard from './TripCard';
+import { getPackages, getDestinationTrips } from '@/lib/packages';
+import type { PackageTrip,DestinationTripsResponse } from '@/types/packages';
 
 import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-
-type Trip = {
-  id: number;
-  title: string;
-  acf: {
-    destination: Array<{
-      name: string;
-    }>;
-    price: string;
-    duration: string;
-    advantages: Array<{ text: string }>;
-    disadvantages: Array<{ text: string }>;
-    rate: string;
-    gallery: string[];
-    featured: string[];
-  };
-};
 
 type Props = {
   t: (key: string) => string;
@@ -38,22 +22,18 @@ export default function TripsSection({
   t,
   backgroundImage,
 }: Props) {
-  const [trips, setTrips] = useState<Trip[]>([]);
+  const [trips, setTrips] = useState<PackageTrip[] | null>([]);
+  console.log(trips,"trips")
   const [loading, setLoading] = useState(true);
 
   const scrollRef =
     useRef<HTMLDivElement>(null);
-
+ 
   useEffect(() => {
     const fetchTrips = async () => {
       try {
-        const response = await axios.get(
-          'https://qessatravel.com/wp-json/qessa/v1/trips'
-        );
-
-        if (Array.isArray(response.data)) {
-          setTrips(response.data);
-        }
+        const respone = await getDestinationTrips("most-popular");
+        setTrips(respone.trips);
       } catch (error) {
         console.error(
           'Failed to fetch trips:',
@@ -87,8 +67,8 @@ export default function TripsSection({
       style={
         backgroundImage
           ? {
-              backgroundImage: `url(${backgroundImage})`,
-            }
+            backgroundImage: `url(${backgroundImage})`,
+          }
           : undefined
       }
     >
@@ -104,7 +84,7 @@ export default function TripsSection({
           <div className="flex justify-center py-10">
             <div className="w-10 h-10 border-4 border-orange border-t-transparent rounded-full animate-spin" />
           </div>
-        ) : trips.length === 0 ? (
+        ) : trips?.length === 0 ? (
           <div className="text-center py-10">
             <p className="text-gray-500">
               {t('trips.noTrips') ||
@@ -139,25 +119,25 @@ export default function TripsSection({
                 msOverflowStyle: 'none',
               }}
             >
-              {trips.map((trip) => (
+              {trips?.map((trip) => (
                 <TripCard
-                  key={trip.id}
-                  id={trip.id}
-                  title={trip.title}
+                  key={trip?.id}
+                  id={trip?.id}
+                  title={trip?.title}
                   destination={
-                    trip.acf.destination?.[0]
+                    trip?.acf.destination?.[0]
                       ?.name || ''
                   }
-                  price={trip.acf.price}
+                  price={String(trip?.acf.price ?? '0')}
                   duration={
-                    trip.acf.duration
+                    String(trip?.acf.duration ?? '0')
                   }
-                  rate={trip.acf.rate}
+                  rate={String(trip?.acf.rate ?? '0')}
                   gallery={
-                    trip.acf.gallery
+                    trip?.acf.gallery ?? []
                   }
                   featured={
-                    trip.acf.featured
+                    trip?.acf.featured ?? []
                   }
                   t={t}
                 />

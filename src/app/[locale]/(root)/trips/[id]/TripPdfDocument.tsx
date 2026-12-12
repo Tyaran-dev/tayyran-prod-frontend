@@ -1,5 +1,6 @@
 'use client';
 
+import type { PackageTrip } from '@/types/packages';
 import {
   Document,
   Page,
@@ -278,20 +279,7 @@ function stripHtml(html: string): string {
   });
 }
 
-type Trip = {
-  title: string;
-  description: string;
-  acf: {
-    destination: Array<{ name: string }>;
-    price: string;
-    duration: string;
-    advantages: Array<{ text: string }>;
-    disadvantages: Array<{ text: string }>;
-    days: Array<{ day: { title: string; desc: string } }>;
-    gallery: string[];
-    'suggested-hotels': Array<{ text: string }>;
-  };
-};
+type Trip = PackageTrip;
 
 // ---- Reusable header/footer so they repeat on every page ----
 function PdfHeader({ logo }: { logo: string }) {

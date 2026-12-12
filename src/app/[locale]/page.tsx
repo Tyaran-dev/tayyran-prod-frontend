@@ -48,9 +48,9 @@ export default function Home() {
       <div className="sticky top-0 left-0 z-50">
       </div>
       <HeroSection />
+      <TripsSection t={t} />
       <TrendyDestantions />
       {/* <Milecoin /> */}
-      <TripsSection t={t} />
       {/* <TopHotels t={t} /> */}
       <RecomndedOffers />
       <BestOffer t={t} />
