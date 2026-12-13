@@ -74,7 +74,6 @@ const Page: React.FC = () => {
     (state: any) => state.flightFullData
   );
 
-  console.log(flightFullData, "new test from flight-search")
 
   // Update the departure time filter handler
   const onDepartureTimeChange = (newTime: string) => {
@@ -251,7 +250,6 @@ const Page: React.FC = () => {
 
     const persistedData = getPersistedFlightData();
     if (persistedData?.searchParamsData) {
-      console.log("persistedData", persistedData)
       dispatch(setSearchData({
         ...persistedData.searchParamsData,
         departure: new Date(persistedData.searchParamsData.departure).toISOString(),

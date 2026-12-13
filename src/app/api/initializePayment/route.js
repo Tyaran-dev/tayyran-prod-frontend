@@ -19,7 +19,6 @@ export async function POST(req) {
       }
     );
 
-    console.log("✅ Session Response:", sessionResponse.data);
 
     if (!sessionResponse.data.IsSuccess) {
       throw new Error("Failed to initiate session: " + sessionResponse.data.Message);
@@ -47,7 +46,6 @@ export async function POST(req) {
       }
     );
 
-    console.log("✅ Payment Response:", paymentResponse.data);
 
     if (paymentResponse.data.IsSuccess) {
       return new Response(JSON.stringify({ iframeURL: paymentResponse.data.Data.PaymentURL }), {

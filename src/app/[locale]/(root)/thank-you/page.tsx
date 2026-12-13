@@ -177,7 +177,6 @@ export default function ThankYouPage() {
             to,
           });
 
-          console.log("Flight booking email sent successfully");
           setEmailSent(true);
           return;
         }
@@ -190,7 +189,6 @@ export default function ThankYouPage() {
             invoiceId: order.order.invoiceId
           });
 
-          console.log("Hotel booking email sent successfully");
           setEmailSent(true);
           return;
         }

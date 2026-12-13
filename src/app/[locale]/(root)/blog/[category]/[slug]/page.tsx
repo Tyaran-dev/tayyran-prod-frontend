@@ -1,8 +1,9 @@
 import { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { getPostBySlug, getCategories, getRelatedPosts, getLatestPosts } from '@/lib/wordpress';
-import { generateArticleMetadata, generateArticleJsonLd } from '@/lib/seo';
+import { generateArticleMetadata, generateArticleJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo';
 import { getPostCategories } from '@/lib/utils';
+import { SITE_URL, type AppLocale } from '@/lib/site';
 import ArticleHero from '@/app/components/blog/ArticleHero';
 import ArticleContent from '@/app/components/blog/ArticleContent';
 import ReadingProgress from '@/app/components/blog/ReadingProgress';
@@ -11,7 +12,7 @@ import RelatedPosts from '@/app/components/blog/RelatedPosts';
 import Newsletter from '@/app/components/blog/Newsletter';
 
 export async function generateMetadata(props: {
-  params: Promise<{ category: string; slug: string }>;
+  params: Promise<{ locale: AppLocale; category: string; slug: string }>;
 }): Promise<Metadata> {
   const params = await props.params;
   const decodedSlug = decodeURIComponent(params.slug);
@@ -27,11 +28,12 @@ export async function generateMetadata(props: {
 }
 
 export default async function ArticlePage(props: {
-  params: Promise<{ category: string; slug: string }>;
+  params: Promise<{ locale: AppLocale; category: string; slug: string }>;
 }) {
   const params = await props.params;
   const decodedSlug = decodeURIComponent(params.slug);
   const decodedCategory = decodeURIComponent(params.category);
+  const { locale } = params;
   const post = await getPostBySlug(decodedSlug);
 
   if (!post) {
@@ -56,13 +58,28 @@ export default async function ArticlePage(props: {
     getLatestPosts(3, post.id), // Exclude current post from sidebar
   ]);
 
-  const jsonLd = generateArticleJsonLd(post);
+  const primaryCategory = postCategories[0];
+  const categoryName = primaryCategory?.name || (locale === 'ar' ? 'غير مصنف' : 'Uncategorized');
+  const categorySlug = primaryCategorySlug || 'uncategorized';
+  const localeRoot = `${SITE_URL}/${locale}`;
+  const blogPostingJsonLd = await generateArticleJsonLd(post, categorySlug, locale);
+  const breadcrumbJsonLd = generateBreadcrumbJsonLd([
+    { name: locale === 'ar' ? 'الرئيسية' : 'Home', url: localeRoot },
+    { name: locale === 'ar' ? 'المدونة' : 'Blog', url: `${localeRoot}/blog` },
+    { name: categoryName, url: `${localeRoot}/blog/${encodeURIComponent(categorySlug)}` },
+    { name: post.title.rendered.replace(/<[^>]+>/g, '') },
+  ]);
+  const serializeJsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 
   return (
     <main className="bg-blog-bg min-h-screen pb-20 relative">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogPostingJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
 
       <ReadingProgress />

@@ -46,7 +46,6 @@ export default function TopHotels({ t }: Props) {
     React.useState<string>("Trending");
   const { hotels, loading, error } = useFeaturedHotels();
 
-  console.log("🏨 Current hotels:", hotels.length, hotels);
 
   if (loading) {
     return (

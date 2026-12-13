@@ -68,7 +68,6 @@ export default function TripDetailClient({ trip }: TripDetailClientProps) {
   const tripType = trip.acf['trip-type'] || 'رحلة جماعية';
 
 
-  console.log(days, "days")
 
   const openLightbox = useCallback((index: number) => setLightboxIndex(index), []);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);

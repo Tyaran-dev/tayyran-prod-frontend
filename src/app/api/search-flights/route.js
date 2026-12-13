@@ -23,7 +23,6 @@ export async function POST(request) {
         return `${year}-${month}-${day}`;
     }
 
-    console.log(request.body, "body")
 
     const flightFormData = {
         "destinations": [
@@ -111,7 +110,6 @@ export async function POST(request) {
                 hasPreviousPage: parseInt(page) > 1
             }
         };
-        console.log(flightData, "fligth data from server")
         return new Response(JSON.stringify(result), { status: 200 });
     } catch (error) {
         console.error('Error fetching flights:', error);

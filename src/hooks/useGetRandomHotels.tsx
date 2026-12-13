@@ -65,20 +65,17 @@ export default function useFeaturedHotels() {
 
                 const cityCodes = ["147536", "113116", "122727", "110755"];
 
-                console.log("🌍 Fetching random hotels...");
 
                 const { data } = await axios.post(`${baseUrl}/hotels/RandomHotels`, {
                     cities: cityCodes,
                 });
 
-                console.log("✅ Backend response received");
 
                 if (!data.success) {
                     throw new Error(data.message || "Failed to fetch hotels");
                 }
 
                 const hotelList = data?.data || [];
-                console.log(`🏨 Found ${hotelList.length} hotels`);
 
                 // Set hotels only once
                 setHotels(hotelList);

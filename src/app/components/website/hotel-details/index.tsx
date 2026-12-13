@@ -46,11 +46,9 @@ const HotelDetails = ({ hotel, availableRooms, presentageCommission }: HotelDeta
     { id: "similar-properties", label: "Similar Properties" },
   ];
 
-  // console.log(hotel, "hotel")
 
   const amenities = hotel.HotelFacilities;
 
-  // console.log("----👩‍💻👨‍🎤", hotel);
   return (
     <Section>
       <HotelHeader data={hotel} />

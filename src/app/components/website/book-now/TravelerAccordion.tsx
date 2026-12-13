@@ -27,7 +27,6 @@ const TravelerAccordion: React.FC<TravelerAccordionProps> = ({
 }) => {
   const { user, logout } = useAuthContext();
 
-  console.log(travelers, "travelers")
 
   useEffect(() => {
     if (user) {
@@ -405,7 +404,6 @@ const TravelerAccordion: React.FC<TravelerAccordionProps> = ({
                     required={true}
                     onChange={(value) => {
                       updateTravelerData(index, "nationality", value);
-                      console.log(value, "nationalty");
                     }}
                     options={nationalityOptions}
                     placeholder={t("personalDetails.nationality")}
@@ -458,7 +456,6 @@ const TravelerAccordion: React.FC<TravelerAccordionProps> = ({
                       value={traveler.issuanceCountry}
                       required={true}
                       onChange={(value) => {
-                        console.log(value, "issuanceCountry");
                         updateTravelerData(index, "issuanceCountry", value);
                       }}
                       options={nationalityOptions.map((country) => ({

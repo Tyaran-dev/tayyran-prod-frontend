@@ -478,7 +478,6 @@ const HotelBookingCard = ({
   const checkInDate = hotelData?.hotelDetails?.CheckIn;
   const checkOutDate = hotelData?.hotelDetails?.CheckOut;
 
-  console.log(checkInDate, checkOutDate);
 
   // ============================================
   // HELPERS
@@ -1633,7 +1632,6 @@ const Page = () => {
   const { user } = useAuthContext();
   const [activeTab, setActiveTab] = useState<TabType>("all");
 
-  console.log(user, "logged in user data");
 
   /* ── YOUR AUTH CONTEXT: null = still loading ── */
   if (user === null) {

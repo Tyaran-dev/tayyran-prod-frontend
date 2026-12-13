@@ -23,7 +23,6 @@ export default function TripsSection({
   backgroundImage,
 }: Props) {
   const [trips, setTrips] = useState<PackageTrip[] | null>([]);
-  console.log(trips,"trips")
   const [loading, setLoading] = useState(true);
 
   const scrollRef =

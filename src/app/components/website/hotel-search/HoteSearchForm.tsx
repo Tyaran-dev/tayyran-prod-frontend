@@ -36,7 +36,6 @@ const HoteSearchForm: React.FC<any> = ({
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
 
-        console.log(origin, destination, departureDate)
         if (!origin || !destination || !departureDate) {
             toast.error("Please fill in all required fields.");
             return;

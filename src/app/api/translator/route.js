@@ -14,7 +14,6 @@ export async function POST(req) {
         });
 
         const data = await response.json();
-console.log(data)
         return new Response(JSON.stringify({ translatedText: data.translatedText }), {
             status: 200,
             headers: { 'Content-Type': 'application/json' },

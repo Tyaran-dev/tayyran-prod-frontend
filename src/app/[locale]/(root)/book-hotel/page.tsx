@@ -536,7 +536,6 @@ export default function BookingPage() {
     [updateGuestData]
   );
 
-  console.log(searchParamsData, "searchParamsData hereeeeee")
 
   const formatGuestDataForAPI = useCallback((): BookingPayload => {
     const leadGuest = roomsGuestData[0]?.adults[0];

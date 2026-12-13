@@ -235,7 +235,6 @@ const Page = () => {
     (traveler) => traveler.isCompleted
   );
 
-  console.log(FullData, "fetched")
 
 
   return (

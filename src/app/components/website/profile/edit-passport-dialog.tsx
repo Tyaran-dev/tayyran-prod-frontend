@@ -86,7 +86,6 @@ export default function EditPassportDialog({
   const years = Array.from({ length: 20 }, (_, i) => new Date().getFullYear() + i);
 
 
-  console.log(days, "days  5555")
 
   const months = [
     { value: "1", key: "january" },

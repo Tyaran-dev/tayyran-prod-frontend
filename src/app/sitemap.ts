@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     for (const locale of APP_LOCALES) {
         for (const path of PUBLIC_FRONTEND_PATHS) {
+            if (locale === 'en' && path === '/blog') continue;
+
             const fullPath = buildLocalePath(path, locale);
             urls.push({
                 url: `${SITE_URL}${fullPath}`,

@@ -75,8 +75,6 @@ export default function Page() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      console.log(priceRange, "priceRange");
-      console.log(debouncedPriceRange, "debouncedPriceRange")
       setDebouncedPriceRange(priceRange);
     }, 500); // 500ms delay
 
@@ -119,7 +117,6 @@ export default function Page() {
     const hasPriceFilter =
       debouncedPriceRange[0] !== 10 || debouncedPriceRange[1] !== 10000;
 
-    console.log(debouncedPriceRange, "debouncedPriceRange")
     return {
       ...searchParamsData,
       Language: locale,
@@ -139,10 +136,8 @@ export default function Page() {
       return; // don't fire until params are ready
     }
 
-    console.log(fullParams, "fullParams ")
 
     dispatch(clearHotels());
-    console.log(fullParams, "fullParams before send it ")
     dispatch(actGetHotels(fullParams));
   }, [fullParams, dispatch]);
 

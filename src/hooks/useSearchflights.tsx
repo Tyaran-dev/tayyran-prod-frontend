@@ -191,7 +191,6 @@ const useSearchflights = () => {
           })) || [];
           setFlights(mapped);
           setCarriers(response?.data?.filters?.carriers || []);
-          console.log("Flights response length:", mapped);
           if (mapped.length > 0) {
             pushDataLayer({
               event: "flight_search",

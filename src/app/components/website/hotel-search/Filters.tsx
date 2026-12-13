@@ -46,7 +46,6 @@ const Filters: React.FC<FiltersProps> = ({
   }, [searchQuery]);
 
   useEffect(() => {
-    console.log(priceRange, "priceRange")
     setLocalPriceRange(priceRange);
   }, [priceRange]);
 

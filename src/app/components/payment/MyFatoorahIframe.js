@@ -22,7 +22,6 @@ export default function MyFatoorahIframe({amount}) {
 
       const data = await response.json();
 
-      console.log("da",data)
       if (data.iframeURL) {
         setIframeURL(data.iframeURL);
       } else {

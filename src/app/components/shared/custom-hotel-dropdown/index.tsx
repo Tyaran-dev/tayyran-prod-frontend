@@ -25,7 +25,6 @@ const DropdownWithSearch: React.FC<DropdownWithSearchProps> = ({
     option.Name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  // console.log(selectedOption)
 
   return (
     <div className="flex flex-col ">

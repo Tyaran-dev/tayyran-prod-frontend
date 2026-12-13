@@ -51,7 +51,6 @@ const RoomListing = ({
 
   const selectedRoom = useSelector((state: any) => state.hotelData.searchParamsData);
 
-  console.log(selectedRoom, "selectedRoom 55")
   // Helper function to safely handle RoomPromotion
   const getRoomPromotions = (room: Room): string[] => {
     if (!room.RoomPromotion) return [];

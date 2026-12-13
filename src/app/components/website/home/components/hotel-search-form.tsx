@@ -23,7 +23,6 @@ const HotelSearch = ({ className }: { className?: string }) => {
 
   const formData = useSelector((state: RootState) => state.hotelData.formData);
 
-  console.log(formData, "searchParams");
 
   const {
     countries,

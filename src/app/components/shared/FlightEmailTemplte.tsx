@@ -9,7 +9,6 @@ interface TayyranTicketEmailProps {
 export default function TayyranTicketEmail({
   flightData,
 }: TayyranTicketEmailProps) {
-  console.log(flightData);
   const orderData = flightData.orderData;
   const order = flightData?.orderData?.data;
   const flightOffer = order?.flightOffers?.[0];

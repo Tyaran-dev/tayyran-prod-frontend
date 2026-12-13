@@ -23,7 +23,6 @@ const RulesComponent = ({
     const presentageCommission = useSelector(
         (state: any) => state.flightData.presentageCommission || 5
     );
-    console.log(flightFullData,"fareRules 8888")
 
     // ✅ Dynamic Fare Rules
     const fareRules = flightData?.fare_rules || flightData?.originalResponse?.fareRules?.rules || flightData?.fareRules?.rules || flightFullData?.fare_rules || flightFullData?.originalResponse?.fareRules?.rules || [];

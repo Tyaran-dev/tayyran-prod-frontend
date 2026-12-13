@@ -96,7 +96,6 @@ export default function PaymentForm({
 
       const formattedHotelData = formatGuestDataForAPI();
 
-      console.log(formattedHotelData,"check if the user is there")
 
       return {
         ...basePayload,

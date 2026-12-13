@@ -87,7 +87,6 @@ const useBookingHandler = (
       const resultAction = await dispatch(actBookingHotel(bookingData));
 
       if (actBookingHotel.fulfilled.match(resultAction)) {
-        console.log("Booking successful:", resultAction.payload);
         return resultAction.payload;
       } else {
         throw resultAction.error;
